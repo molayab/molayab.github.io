@@ -11,7 +11,7 @@ This file provides guidance to AI coding agents (Claude Code, Codex, and others)
   that works here (including `blog-writer`, `cover-image` and Grove's `release-blogger`).
   Commits are authored by the human maintainer only.
 - **Visual, UX, theming and design-system changes go through the web pipeline.** New pages or
-  sections, redesigns, theme and color changes, the Astro migration, and anything that alters
+  sections, redesigns, theme and color changes, and anything that alters
   how the site looks or behaves for visitors run designer → human approval → coder → SEO
   review → human approval → security review → human approval → publisher
   (`/web-agentic-pipeline:webpage-pipeline <idea>`, from the

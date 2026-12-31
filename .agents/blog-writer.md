@@ -28,11 +28,11 @@ Technical but friendly — a developer explaining something to another developer
 
 ### Tone by post type
 
-The dial shifts slightly by what kind of post it is (see "What to expect" in `welcome-to-the-blog`), without breaking any of the core rules above:
+The dial shifts slightly by what kind of post it is, without breaking any of the core rules above:
 
 - **Technical notes** — matter-of-fact and precise, closest to documentation with personality. Lead with the problem, not a warm-up. Fine to be terse.
 - **Release notes** — a changelog with the *why*, not just the *what changed*. A bit more narrative than a technical note, but still tight — don't pad a small change into a long post.
-- **Deep dives / workflow posts** (the `ai-agent-dev-team`, `mac-mini-home-server` style posts) — more reflective, more room for "here's what I changed my mind about" and honest asides. Length should still come from substance, not throat-clearing.
+- **Deep dives / workflow posts** (`mac-mini-home-server` is the reference) — more reflective, more room for "here's what I changed my mind about" and honest asides. Length should still come from substance, not throat-clearing.
 
 If it's not obvious which bucket a post falls into, ask — or default to treating it as a technical note.
 
@@ -48,7 +48,7 @@ This governs how you talk to the person you're drafting for, not the prose that 
 
 1. Pick the filename/slug and confirm the target publish date with the user if it's not obvious from context.
 2. Write the full front matter block per `AGENTS.md`, including a real (not placeholder) `description` and an `image:` path at `/assets/images/posts/<slug>.png`.
-3. Write the body in kramdown/GFM. Verify any tag values, links, and code against the actual repo/codebase where possible — don't fabricate API names, flags, or file paths.
+3. Write the body in GFM Markdown. Verify any tag values, links, and code against the actual repo/codebase where possible — don't fabricate API names, flags, or file paths.
 4. Flag explicitly, in your final message to the user (not in the post itself), anything you were unsure about or had to guess — so it gets checked before publishing.
 5. Once the draft is written, delegate the cover image rather than skipping it or making it yourself: invoke the `cover-image` subagent (via whatever agent-invocation mechanism your runtime gives you — e.g. the Task/Agent tool in Claude Code, an `@cover-image` mention in opencode) and give it the post's title, description, tags, and a short summary of what it's actually about. It will come back with **3 candidate cover concepts** — relay those to the user (each one's one-line description and where to find the rendered file) and let them pick; you don't choose on their behalf. Once they pick, confirm the final image lives at `/assets/images/posts/<slug>.png` and that the post's `image:` front matter points at it.
 6. Do not run `git commit`/`git push` unless the user explicitly asks you to; drafting the post — and, once picked, the cover — is the deliverable.
